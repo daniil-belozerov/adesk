@@ -1,0 +1,11 @@
+nodeSelector:
+  role: worker
+
+podAntiAffinity: soft
+
+traefik:
+  enabled: true
+  basedomain: am-dev.admortgage.com
+  ingressRoute:
+    entryPoints:
+      - web

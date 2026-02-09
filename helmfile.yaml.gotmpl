@@ -1,0 +1,44 @@
+helmDefaults:
+  verify: false
+  wait: true
+  timeout: 300
+  historyMax: 5
+  atomic: true
+  createNamespace: false
+
+templates:
+  default:
+    namespace: test-bpm
+    values:
+      - ns-values.yaml.gotmpl
+
+repositories:
+  - name: admortgage
+    url: https://nexus.admortgage.com/repository/helm/
+
+releases:
+  - name: adesk-back
+    chart: admortgage/adm-base-app
+    version: 1.0.0
+    labels:
+      app: "{{`{{ .Release.Name }}`}}"
+      tier: backend
+    values:
+      - "{{`{{ .Release.Name }}`}}/values.yaml"
+    secrets:
+      - "{{`{{ .Release.Name }}`}}/secrets.yaml"
+    inherit:
+      - template: default
+
+  - name: adesk-front
+    chart: admortgage/adm-base-app
+    version: 1.0.0
+    labels:
+      app: "{{`{{ .Release.Name }}`}}"
+      tier: frontend
+    values:
+      - "{{`{{ .Release.Name }}`}}/values.yaml"
+    secrets:
+      - "{{`{{ .Release.Name }}`}}/secrets.yaml"
+    inherit:
+      - template: default
